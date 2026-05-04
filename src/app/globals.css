@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-cinzel: 'Cinzel', serif;
+  --font-dm-sans: 'DM Sans', sans-serif;
+
+  /* Brand colors */
+  --haven-black: #0A0A0B;
+  --haven-graphite: #111214;
+  --haven-charcoal: #1C1D20;
+  --haven-surface: #242528;
+  --haven-border: #2E3035;
+  --haven-muted: #52555C;
+  --haven-silver: #8A8E97;
+  --haven-light: #C4C7CE;
+  --haven-white: #F0F1F3;
+  --haven-cream: #E8E6E1;
+  --haven-accent: #4A6FA5;
+  --haven-accent-light: #6B8FBF;
+  --haven-steel: #3C4149;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--haven-black);
+  color: var(--haven-white);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* HAVEN wordmark class */
+.haven-wordmark {
+  font-family: var(--font-cinzel), serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Cinzel headings */
+.cinzel {
+  font-family: var(--font-cinzel), serif;
+  letter-spacing: 0.08em;
+}
+
+/* Grain overlay */
+.grain-overlay {
+  position: relative;
+}
+.grain-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
+  z-index: 0;
+}
+
+/* Premium divider line */
+.premium-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--haven-border) 20%, var(--haven-border) 80%, transparent);
+}
+
+/* Thin accent line */
+.accent-line {
+  height: 1px;
+  width: 48px;
+  background: var(--haven-accent);
+}
+
+/* Glass surface */
+.glass-surface {
+  background: rgba(36, 37, 40, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--haven-border);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--haven-graphite);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--haven-steel);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--haven-silver);
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid var(--haven-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Selection */
+::selection {
+  background: rgba(74, 111, 165, 0.3);
+  color: var(--haven-white);
+}
+
+/* Smooth image loading */
+img {
+  display: block;
+}
+
+/* Pricing table scroll on mobile */
+.pricing-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-haven-accent text-haven-white font-medium text-sm tracking-wide rounded-sm transition-all duration-200 hover:bg-haven-accent-light hover:shadow-lg hover:shadow-haven-accent/20 active:scale-95;
+    font-family: var(--font-dm-sans);
+    letter-spacing: 0.04em;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-transparent text-haven-white font-medium text-sm tracking-wide rounded-sm border border-haven-border transition-all duration-200 hover:border-haven-silver hover:text-haven-white active:scale-95;
+    font-family: var(--font-dm-sans);
+    letter-spacing: 0.04em;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-haven-silver font-medium text-sm tracking-wide transition-colors duration-200 hover:text-haven-white;
+    font-family: var(--font-dm-sans);
+  }
+
+  .section-label {
+    @apply text-haven-accent text-xs font-medium tracking-widest uppercase;
+    font-family: var(--font-dm-sans);
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl text-haven-white leading-tight cinzel;
+  }
+
+  .section-subtitle {
+    @apply text-haven-silver text-base md:text-lg leading-relaxed max-w-2xl;
+  }
+
+  .card-surface {
+    @apply bg-haven-charcoal border border-haven-border rounded-sm;
+  }
+
+  .price-tag {
+    @apply text-haven-white font-medium;
+    font-family: var(--font-cinzel);
+  }
+}
